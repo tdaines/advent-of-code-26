@@ -28,5 +28,10 @@ EXAMPLE :: ```
 
 @(test)
 test_part1_example :: proc(t: ^testing.T) {
-    testing.expect_value(t, part1(EXAMPLE), 186276)
+	testing.expect_value(t, part1(EXAMPLE), 186276)
+}
+
+@(test)
+test_part2_example :: proc(t: ^testing.T) {
+	testing.expect_value(t, part2(EXAMPLE), 193050)
 }

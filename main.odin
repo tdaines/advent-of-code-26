@@ -25,12 +25,16 @@ main :: proc() {
 run_day :: proc(n: int) {
 	day := DAYS[n - 1]
 	start := time.tick_now()
-
-	p1 := day.part1(day.input)
-	p2 := day.part2(day.input)
-
+	answer := day.part1(day.input)
 	duration := time.tick_since(start)
 
-	fmt.printfln("Day %02d: %v | %v (%v)", n, p1, p2, duration)
+	fmt.printfln("Day %02d - Part 1: %v (%v)", n, answer, duration)
+
+	start = time.tick_now()
+	answer = day.part2(day.input)
+	duration = time.tick_since(start)
+
+	fmt.printfln("Day %02d - Part 2: %v (%v)", n, answer, duration)
+
 	free_all(context.temp_allocator)
 }

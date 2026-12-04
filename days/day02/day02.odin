@@ -4,14 +4,7 @@ import "core:slice"
 
 INPUT :: #load("input.txt", string)
 
-Waypoint :: enum {
-	R = 6,
-	O = 1,
-	Y = 2,
-	G = 3,
-	B = 4,
-	V = 5,
-}
+Waypoint :: enum { O = 1, Y, G, B, V, R }
 
 part1 :: proc(input: string) -> int {
 	waypoints := parse_input(input)
@@ -24,7 +17,7 @@ part2 :: proc(input: string) -> int {
 	waypoints := parse_input(input)
 	defer delete(waypoints)
 
-	slice.sort_by(waypoints[:], proc(a, b: Waypoint) -> bool {return int(a) > int(b)})
+	slice.reverse_sort(waypoints[:])
 
 	return calc_distance(waypoints[:])
 }

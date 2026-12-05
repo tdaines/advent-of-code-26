@@ -1,0 +1,42 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "odin: build debug",
+			"type": "shell",
+			"command": "mkdir -p build && odin build . -debug -out:build/aoc-debug",
+			"group": "build",
+			"problemMatcher": {
+				"owner": "odin",
+				"fileLocation": "absolute",
+				"pattern": {
+					"regexp": "^(.+)\\((\\d+):(\\d+)\\) (?:Syntax )?(Error|Warning): (.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"message": 5
+				}
+			}
+		},
+		{
+			"label": "odin: build tests debug (current day)",
+			"detail": "Builds the tests for the package of the file you have open",
+			"type": "shell",
+			"command": "mkdir -p build && odin build \"${fileDirname}\" -build-mode:test -debug -define:ODIN_TEST_THREADS=1 -define:ODIN_TEST_FANCY=false -out:build/test-debug",
+			"group": "build",
+			"problemMatcher": {
+				"owner": "odin",
+				"fileLocation": "absolute",
+				"pattern": {
+					"regexp": "^(.+)\\((\\d+):(\\d+)\\) (?:Syntax )?(Error|Warning): (.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"message": 5
+				}
+			}
+		}
+	]
+}

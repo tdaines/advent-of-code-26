@@ -1,0 +1,25 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Debug: run all days",
+			"type": "lldb",
+			"request": "launch",
+			"preLaunchTask": "odin: build debug",
+			"program": "${workspaceFolder}/build/aoc-debug",
+			"args": [],
+			"cwd": "${workspaceFolder}",
+			"initCommands": ["settings set target.load-script-from-symbol-file true"]
+		},
+		{
+			"name": "Debug: tests for current day",
+			"type": "lldb",
+			"request": "launch",
+			"preLaunchTask": "odin: build tests debug (current day)",
+			"program": "${workspaceFolder}/build/test-debug",
+			"args": [],
+			"cwd": "${workspaceFolder}",
+			"initCommands": ["settings set target.load-script-from-symbol-file true"]
+		}
+	]
+}

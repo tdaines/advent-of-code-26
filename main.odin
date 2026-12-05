@@ -5,6 +5,7 @@ import "core:time"
 
 import "days/day01"
 import "days/day02"
+import "days/day03"
 
 Day :: struct {
 	part1, part2: proc(input: string) -> int,
@@ -14,6 +15,7 @@ Day :: struct {
 DAYS := [?]Day {
 	{day01.part1, day01.part2, day01.INPUT},
 	{day02.part1, day02.part2, day02.INPUT},
+	{day03.part1, day03.part2, day03.INPUT},
 }
 
 main :: proc() {

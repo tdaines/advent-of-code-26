@@ -15,7 +15,7 @@ part1 :: proc(input: string) -> int {
 	containers := parse_input(input)
 	defer delete(containers)
 
-	slice.sort_by(containers[:], proc(a, b: Container) -> bool {return a.count > b.count})
+	slice.sort_by(containers, proc(a, b: Container) -> bool {return a.count > b.count})
 
 	top_three: [3]int
 	for i in 0 ..< 3 {
@@ -29,7 +29,7 @@ part2 :: proc(input: string) -> int {
 	containers := parse_input(input)
 	defer delete(containers)
 
-	slice.sort_by(containers[:], proc(a, b: Container) -> bool {return a.count < b.count})
+	slice.sort_by(containers, proc(a, b: Container) -> bool {return a.count < b.count})
 
 	bottom_three: [3]int
 	for i in 0 ..< 3 {
@@ -39,7 +39,7 @@ part2 :: proc(input: string) -> int {
 	return bottom_three[0] * bottom_three[1] * bottom_three[2]
 }
 
-parse_input :: proc(input: string) -> [dynamic]Container {
+parse_input :: proc(input: string) -> []Container {
 	m := make(map[string]int)
 	defer delete(m)
 
@@ -54,5 +54,5 @@ parse_input :: proc(input: string) -> [dynamic]Container {
 		append(&containers, Container{id = k, count = v})
 	}
 
-	return containers
+	return containers[:]
 }

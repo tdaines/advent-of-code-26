@@ -10,19 +10,19 @@ part1 :: proc(input: string) -> int {
 	waypoints := parse_input(input)
 	defer delete(waypoints)
 
-	return calc_distance(waypoints[:])
+	return calc_distance(waypoints)
 }
 
 part2 :: proc(input: string) -> int {
 	waypoints := parse_input(input)
 	defer delete(waypoints)
 
-	slice.reverse_sort(waypoints[:])
+	slice.reverse_sort(waypoints)
 
-	return calc_distance(waypoints[:])
+	return calc_distance(waypoints)
 }
 
-parse_input :: proc(input: string) -> [dynamic]Waypoint {
+parse_input :: proc(input: string) -> []Waypoint {
 	waypoints := make([dynamic]Waypoint, 0, len(input))
 
 	for chr in input {
@@ -42,7 +42,7 @@ parse_input :: proc(input: string) -> [dynamic]Waypoint {
 		}
 	}
 
-	return waypoints
+	return waypoints[:]
 }
 
 calc_distance :: proc(waypoints: []Waypoint) -> int {

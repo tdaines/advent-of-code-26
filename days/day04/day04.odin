@@ -19,9 +19,6 @@ part1 :: proc(input: string) -> int {
 }
 
 part2 :: proc(input: string) -> int {
-	lines := strings.split_lines(input)
-	defer delete(lines)
-
 	joined, allocated := strings.remove_all(input, "\n")
 	defer if allocated do delete(joined)
 

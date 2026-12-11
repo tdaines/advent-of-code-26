@@ -19,7 +19,13 @@ part1 :: proc(input: string) -> int {
 }
 
 part2 :: proc(input: string) -> int {
-	return 0
+	lines := strings.split_lines(input)
+	defer delete(lines)
+
+	joined, allocated := strings.remove_all(input, "\n")
+	defer if allocated do delete(joined)
+
+	return find_min_instructions(joined)
 }
 
 find_min_instructions :: proc(barcode: string) -> int {
